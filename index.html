@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div>
+                <h2>SMS</h2>
+                <p>Student Management System</p>
+            </div>
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-user-graduate icon blue"></i>
+                All Students
+            </li>
+
+            <li>
+                <i class="fa-solid fa-school icon green"></i>
+                Add Student
+            </li>
+
+            <li>
+                <i class="fa-solid fa-mars icon blue"></i>
+                Reports
+            </li>
+
+            <li>
+                <i class="fa-solid fa-venus icon pink"></i>
+                About
+            </li>
+
+        </ul>
+
+        <div class="footer">
+            <p>SMS</p>
+            <p>2026</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+
+            <div>
+
+                <h1>Welcome Back, Admin 👋</h1>
+
+                <p>Manage and track student records</p>
+
+            </div>
+
+            <div class="header-right">
+
+
+                <i class="fa-solid fa-circle-user profile-icon"></i>
+
+            </div>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+
+                <i class="fa-solid fa-users icon blue"></i>
+
+                <div>
+
+                    <h3>Total Students</h3>
+
+                    <h2 id="totalStudents">0</h2>
+
+                    <p>Registered Students</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-building-columns icon green"></i>
+
+                <div>
+
+                    <h3>Departments</h3>
+
+                    <h2 id="departmentCount">0</h2>
+
+                    <p>Active Departments</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-person icon blue"></i>
+
+                <div>
+
+                    <h3>Male Students</h3>
+
+                    <h2 id="maleCount">0</h2>
+
+                    <p>Male Students</p>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-person-dress icon pink"></i>
+
+                <div>
+
+                    <h3>Female Students</h3>
+
+                    <h2 id="femaleCount">0</h2>
+
+                    <p>Female Students</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="content">
+
+            <div class="form-section">
+
+                <h2>
+                    <i class="fa-solid fa-user-plus"></i>
+                    Student Registration
+                </h2>
+
+                <form id="studentForm">
+
+                    <div class="input-group">
+
+                        <label>Student Name *</label>
+
+                        <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter full name">
+
+                        <small id="nameError"></small>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Email *</label>
+
+                        <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email">
+
+                        <small id="emailError"></small>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Phone Number *</label>
+
+                        <input
+                        type="text"
+                        id="phone"
+                        placeholder="Enter phone number">
+
+                        <small id="phoneError"></small>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Age *</label>
+
+                        <input
+                        type="number"
+                        id="age"
+                        placeholder="Enter age">
+
+                        <small id="ageError"></small>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <label>Gender *</label>
+
+                        <select id="gender">
+
+                            <option value="">Select Gender</option>
+
+                            <option>Male</option>
+
+                            <option>Female</option>
+
+                        </select>
+
+                        <small id="genderError"></small>
+
+                    </div>
+                        <div class="input-group">
+
+                        <label>Department *</label>
+
+                        <select id="department">
+
+                            <option value="">Select Department</option>
+
+                            <option>MCA</option>
+                            <option>MBA</option>
+                            <option>BCA</option>
+                            <option>BBA</option>
+                            <option>B.Tech</option>
+
+                        </select>
+
+                        <small id="departmentError"></small>
+
+                    </div>
+
+                    <div class="input-group full-width">
+
+                        <label>Address *</label>
+
+                        <textarea
+                        id="address"
+                        rows="4"
+                        placeholder="Enter address"></textarea>
+
+                        <small id="addressError"></small>
+
+                    </div>
+
+                    <div class="buttons">
+
+                        <button
+                        type="submit"
+                        class="add-btn">
+
+                            Add Student
+
+                        </button>
+
+                        <button
+                        type="reset"
+                        class="reset-btn">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="table-section">
+
+                <div class="table-header">
+
+                    <h2>
+                        <i class="fa-solid fa-table"></i>
+                        Student List
+                    </h2>
+
+                    <div class="table-controls">
+
+                        <input
+                        type="text"
+                        id="tableSearch"
+                        placeholder="Search...">
+
+                        <select id="filterDepartment">
+
+                            <option value="">All Departments</option>
+                            <option>MCA</option>
+                            <option>MBA</option>
+                            <option>BCA</option>
+                            <option>BBA</option>
+                            <option>B.Tech</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTableBody">
+
+                    </tbody>
+
+                </table>
+
+                <div class="pagination">
+
+                    <button id="prevBtn">
+                        Previous
+                    </button>
+
+                    <span id="pageNumber">
+                        Page 1
+                    </span>
+
+                    <button id="nextBtn">
+                        Next
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
